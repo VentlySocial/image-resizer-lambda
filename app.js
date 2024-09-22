@@ -20,10 +20,10 @@ exports.handler = async (event) => {
 
         await Promise.all(sizes.map(async (size) => {
             const resizedImage = await sharp(origImage.Body)
-                .resize({ width: size, fit: cover })
+                .resize({ width: size, fit: 'cover', position: 'center center' })
                 .toBuffer();
 
-            const dstKey = `${size}x${size}/${srcKey}`;
+            const dstKey = `${size}/${srcKey}`;
 
             const uploadParams = {
                 Bucket: dstBucket,
