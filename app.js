@@ -20,7 +20,7 @@ exports.handler = async (event) => {
 
         await Promise.all(sizes.map(async (size) => {
             const resizedImage = await sharp(origImage.Body)
-                .resize({ width: size, fit: 'cover', position: 'center center' })
+                .resize({ width: size, fit: 'cover' })
                 .toBuffer();
 
             const dstKey = `${size}/${srcKey}`;
