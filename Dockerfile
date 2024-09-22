@@ -1,8 +1,9 @@
-FROM public.ecr.aws/lambda/nodejs:12
+FROM public.ecr.aws/lambda/nodejs:18
 
 # Copy function code
 COPY app.js ${LAMBDA_TASK_ROOT}
 COPY package.json ${LAMBDA_TASK_ROOT}
+WORKDIR ${LAMBDA_TASK_ROOT}
 
 RUN npm install
 
