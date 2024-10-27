@@ -1,6 +1,6 @@
 const AWS = require('aws-sdk');
 const sharp = require('sharp');
-
+const env = process.env.env;
 const s3 = new AWS.S3();
 
 const sizes = [120, 240, 680, 1200]; // predetermined sizes
@@ -8,7 +8,7 @@ const sizes = [120, 240, 680, 1200]; // predetermined sizes
 exports.handler = async (event) => {
     const srcBucket = event.Records[0].s3.bucket.name;
     const srcKey = decodeURIComponent(event.Records[0].s3.object.key.replace(/\+/g, ' '));
-    const dstBucket = 'vently-images-dev'; // replace with your destination bucket name
+    const dstBucket = env === 'dev' ? 'vently-images-dev' : 'vently-images-prod'; // replace with your destination bucket name
 
     try {
         const params = {
@@ -20,10 +20,10 @@ exports.handler = async (event) => {
 
         await Promise.all(sizes.map(async (size) => {
             const resizedImage = await sharp(origImage.Body)
-                .resize({ width: size, fit: cover })
+                .resize({ width: size, fit: 'cover' })
                 .toBuffer();
 
-            const dstKey = `${size}x${size}/${srcKey}`;
+            const dstKey = `${size}/${srcKey}`;
 
             const uploadParams = {
                 Bucket: dstBucket,
