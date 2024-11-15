@@ -19,7 +19,7 @@ exports.handler = async (event) => {
         const origImage = await s3.getObject(params).promise();
 
         await Promise.all(sizes.map(async (size) => {
-            const resizedImage = await sharp(origImage.Body)
+            const resizedImage = await sharp(origImage.Body).rotate()
                 .resize({ width: size, fit: 'cover' })
                 .toBuffer();
 
